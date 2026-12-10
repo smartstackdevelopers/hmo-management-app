@@ -1,4 +1,4 @@
-﻿"""Seed realistic demo data for the six local demo roles (development only).
+"""Seed realistic demo data for the six local demo roles (development only).
 
 Uses the public API with demo tokens, so every business rule, audit entry and
 permission check runs exactly as it does in the real product.
@@ -12,7 +12,11 @@ it skips when the demo organisation already has tenants.
 from __future__ import annotations
 
 import argparse
+import json
+import os
+import subprocess
 import sys
+from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
@@ -62,6 +66,76 @@ class Api:
             return None
 
 
+def second_worker() -> str | None:
+    """Grant a colleague Support Worker role via the identity bootstrap CLI and return the user id."""
+    root = Path(__file__).resolve().parents[1] / "apps" / "api"
+    env = {**os.environ, "PYTHONPATH": str(root)}
+    result = subprocess.run(
+        [sys.executable, "scripts/bootstrap_identity.py", "grant-org-role", "--email", "sam.worker@example.com", "--role", "support_worker", "--org-slug", "demo-housing"],
+        cwd=root,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        failures.append(f"second support worker: {result.stderr[-200:]}")
+        return None
+    try:
+        return json.loads(result.stdout[result.stdout.index("{") :])["user_id"]
+    except (ValueError, KeyError):
+        return None
+
+
+def seed_ops(api: Api) -> None:
+    """Incidents, handovers, shifts, visits and tasks. Independent of the core seed; skips if present."""
+    found = api.call("admin", "GET", "/incidents?page_size=1")
+    if found and found.get("total", 0) > 0:
+        print("Operational data already present; skipping.")
+        return
+    people = {t["full_name"]: t for t in (api.call("admin", "GET", "/tenants?page_size=100") or {}).get("items", [])}
+    props = {p["name"]: p["id"] for p in (api.call("admin", "GET", "/properties?page_size=100") or {}).get("items", [])}
+    ali = people.get("Ali Hassan", {}).get("id")
+    liam = people.get("Liam Walker", {}).get("id")
+    daniel = people.get("Daniel Price", {}).get("id")
+    elm = props.get("Elm Road House")
+    now = datetime.now(timezone.utc)
+
+    if elm:
+        api.call("worker", "POST", "/incidents", {"title": "Fire alarm triggered by cooking", "category": "safety", "description": "Smoke alarm went off on the first floor after toast burned. No fire; alarm reset by staff.", "occurred_at": (now - timedelta(days=1)).isoformat(), "property_id": elm, "tenant_id": liam, "location": "First floor kitchen", "severity": "low", "immediate_actions": "Windows opened, alarm reset, tenant reminded about kitchen safety.", "submit": True}, label="incident alarm")
+        api.call("worker", "POST", "/incidents", {"title": "Argument between residents", "category": "behaviour", "description": "Verbal disagreement about noise in the shared lounge. Resolved after staff mediated.", "occurred_at": (now - timedelta(hours=6)).isoformat(), "property_id": elm, "severity": "normal", "immediate_actions": "Staff mediated; both residents calm.", "submit": True}, label="incident argument")
+
+    # Handovers go from one Support Worker to another, so create a second worker (local CLI, dev only).
+    colleague = second_worker()
+    if daniel and colleague:
+        api.call("worker", "POST", "/handovers", {"tenant_id": daniel, "recipient_user_id": colleague, "summary": "Daniel's heating is still broken; he is staying warm with a heater from reception.", "case_updates": "Contractor booked for tomorrow morning.", "outstanding_tasks": "Confirm repair completed.", "follow_up_actions": "Check on Daniel after the visit.", "priority": "high", "submit": True}, label="handover daniel")
+    if ali and colleague:
+        api.call("worker", "POST", "/handovers", {"tenant_id": ali, "recipient_user_id": colleague, "summary": "Ali is making good progress on his CV. Water leak repair booked.", "case_updates": "Forklift funding form still to send.", "priority": "normal", "submit": True}, label="handover ali")
+
+    start = now.replace(hour=9, minute=0, second=0, microsecond=0)
+    for offset in range(0, 5):
+        day = start + timedelta(days=offset)
+        api.call("admin", "POST", "/shifts", {"staff_user_id": api.ids["worker"], "shift_date": day.date().isoformat(), "starts_at": day.isoformat(), "ends_at": (day + timedelta(hours=8)).isoformat(), "timezone": "Europe/London", "shift_type": "day", "location": "Elm Road House", "notes": "Day shift"}, label=f"shift +{offset}")
+
+    for tenant, when, purpose in [
+        (ali, start + timedelta(hours=2), "Keywork session: CV and forklift course"),
+        (liam, start + timedelta(hours=5), "Weekly welfare check"),
+        (daniel, start + timedelta(days=1, hours=1), "Check heating repair"),
+    ]:
+        if tenant:
+            api.call("admin", "POST", "/visits", {"tenant_id": tenant, "assigned_staff_user_id": api.ids["worker"], "scheduled_at": when.isoformat(), "expected_duration_minutes": 45, "timezone": "Europe/London", "visit_type": "support", "purpose": purpose, "location": "Elm Road House"}, label=f"visit {purpose}")
+
+    for title, tenant, prio, due in [
+        ("Send forklift funding form for Ali", ali, "normal", now + timedelta(days=2)),
+        ("Follow up with contractor about Daniel's heating", daniel, "high", now + timedelta(days=1)),
+        ("Update Liam's support plan notes", liam, "low", now + timedelta(days=5)),
+    ]:
+        body = {"title": title, "assigned_user_id": api.ids["worker"], "priority": prio, "due_at": due.isoformat()}
+        if tenant:
+            body["tenant_id"] = tenant
+        api.call("admin", "POST", "/tasks", body, label=f"task {title}")
+    print("Operational data seeded (incidents, handovers, shifts, visits, tasks).")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", default="http://127.0.0.1:8000")
@@ -73,8 +147,9 @@ def main() -> int:
 
     existing = api.call("admin", "GET", "/properties?page_size=1")
     if existing and existing.get("total", 0) > 0:
-        print("Demo organisation already has properties. Nothing to do.")
-        return 0
+        print("Demo organisation already has properties; skipping core data.")
+        seed_ops(api)
+        return 1 if failures else 0
 
     api.call("admin", "POST", "/maintenance/seed-defaults", label="maintenance defaults")
     api.call("admin", "POST", "/complaints/seed-defaults", label="complaint defaults")
@@ -274,6 +349,8 @@ def main() -> int:
 
     # ---- announcement ----------------------------------------------------------
     api.call("admin", "POST", "/communications/announcements", {"title": "Water shut-off on Friday, 9:00 to 12:00", "body": "The water supply to Elm Road House will be off on Friday between 9:00 and 12:00 while the leak on the ground floor is fixed. Please store water if you need it.", "priority": "normal", "audience": "tenants_only", "channels": {"in_app": True, "push": True, "sms": True, "email": False}, "require_translation_review": False}, label="announcement")
+
+    seed_ops(api)
 
     print()
     if failures:

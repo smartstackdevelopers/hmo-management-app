@@ -1,5 +1,5 @@
 import { Suspense, use, type ComponentType, type ReactNode } from "react";
-import { Outlet, useLocation, useParams, useSearchParams, type RouteObject } from "react-router-dom";
+import { Outlet, ScrollRestoration, useLocation, useParams, useSearchParams, type RouteObject } from "react-router-dom";
 import LogoutPage from "@/auth/LogoutPage";
 import { RouteBoundary } from "./RouteBoundary";
 
@@ -115,6 +115,7 @@ export function RootShell() {
       <Suspense fallback={<Fallback />}>
         <Outlet />
       </Suspense>
+      <ScrollRestoration />
     </RouteBoundary>
   );
 }

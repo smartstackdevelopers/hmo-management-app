@@ -87,7 +87,7 @@ export function MaintenancePhotoGallery({
       {files.map((f) => (
         <li key={f.file_id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           {urls[f.file_id] ? (
-            // eslint-disable-next-line @next/next/no-img-element -- private blob from authorised API
+            // private blob from authorised API
             <img src={urls[f.file_id]} alt={f.caption || "Repair photo"} className="h-40 w-full object-cover" />
           ) : errors[f.file_id] ? (
             <p className="flex h-40 items-center justify-center bg-red-50 px-3 text-center text-xs text-red-700">{errors[f.file_id]}</p>

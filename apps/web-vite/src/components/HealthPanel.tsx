@@ -15,13 +15,9 @@ export function HealthPanel() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/health")
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error(`Health check failed (${response.status})`);
-        }
-        return (await response.json()) as HealthPayload;
-      })
+    // The web app is a static bundle with no server process, so its own health is simply "it loaded".
+    // (The Next app answered this from /api/health; same payload.)
+    Promise.resolve<HealthPayload>({ status: "ok", service: "hmore-web", version: "0.1.0" })
       .then((payload) => {
         if (!cancelled) setData(payload);
       })
