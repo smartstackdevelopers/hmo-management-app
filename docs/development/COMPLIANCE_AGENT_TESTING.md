@@ -26,7 +26,7 @@ python -m pytest tests/test_compliance_explanation.py -q
 ## Frontend helpers
 
 ```powershell
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/compliance-agent.spec.ts
 ```
 

@@ -22,7 +22,7 @@ These tests use the local checklist evaluator. The AI client is monkeypatched fo
 ## Frontend
 
 ```bash
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/housing-application-analysis.spec.ts
 ```
 

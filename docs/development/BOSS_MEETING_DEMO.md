@@ -5,16 +5,28 @@
 | App | Flag |
 | --- | --- |
 | API | `HMORE_DEMO_AUTH=true` + `ENVIRONMENT=development` in `apps/api/.env` |
-| Web | `NEXT_PUBLIC_DEMO_AUTH=1` in `apps/web/.env.local` |
+| Web | `NEXT_PUBLIC_DEMO_AUTH=1` in `apps/web-vite/.env` |
 | Mobile | `EXPO_PUBLIC_DEMO_AUTH=1` in `room-ready/.env` |
 
 **Never set these in production.**
 
 ## Web (best for boss)
 
-1. API + web running  
-2. Open **http://localhost:3000/demo-login**  
+1. API running on port 8000, web started with `npm run web:dev` (React + Vite + Tailwind, `apps/web-vite`)  
+2. Open **http://localhost:5173/demo-login**  
 3. Tap each role: Super Admin, Org Admin, Landlord, Tenant, Support Worker, Contractor  
+
+## Seed realistic demo data (safe to re-run)
+
+```text
+python scripts/seed_demo_data.py
+```
+
+## Check every page for every role
+
+```text
+npm run web:smoke
+```
 
 ## Mobile
 

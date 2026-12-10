@@ -1,7 +1,7 @@
 # F1.9 Dashboard shell testing
 
 ```text
-cd apps/web
+cd apps/web-vite
 npm run typecheck
 npm run lint
 npx playwright test e2e/dashboard.spec.ts e2e/health.spec.ts

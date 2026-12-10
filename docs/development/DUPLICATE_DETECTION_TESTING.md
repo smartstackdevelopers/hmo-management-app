@@ -33,7 +33,7 @@ Real DB coverage includes:
 ## Frontend helpers
 
 ```powershell
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/duplicate-detection.spec.ts
 ```
 

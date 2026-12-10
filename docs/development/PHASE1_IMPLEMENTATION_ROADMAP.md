@@ -18,7 +18,7 @@ The order is dependency order, not a time estimate.
 ### 1. Governance and repo shape — F1.1
 
 - Fast-forward `develop` to `main` under the procedure in `docs/development/GIT_WORKFLOW.md`.
-- Add `apps/web`, `apps/api`, `apps/ai-service`, `packages/shared-contracts`, and `infra/` without moving `room-ready` or `api` in the same change.
+- Add `apps/web-vite`, `apps/api`, `apps/ai-service`, `packages/shared-contracts`, and `infra/` without moving `room-ready` or `api` in the same change.
 - Add a GitHub Actions workflow that runs on pull requests to `develop`: format, lint, typecheck, and a job that fails if secrets files are committed. Pytest and Playwright jobs start as soon as those projects exist. Until they exist, the workflow must not pretend those tests ran.
 - Keep Node `api/` out of the production build.
 

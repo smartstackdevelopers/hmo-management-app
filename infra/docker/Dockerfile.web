@@ -1,14 +1,18 @@
-FROM node:20-alpine
-WORKDIR /repo
-COPY package.json package-lock.json ./
-COPY apps/web/package.json apps/web/package.json
-COPY packages/config/package.json packages/config/package.json
-COPY packages/contracts/package.json packages/contracts/package.json
-COPY room-ready/package.json room-ready/package.json
-RUN npm ci --workspace=@hmore/web --include-workspace-root
-COPY packages ./packages
-COPY apps/web ./apps/web
-RUN npm run build -w @hmore/web
-WORKDIR /repo/apps/web
-EXPOSE 3000
-CMD ["npx", "next", "start", "-p", "3000"]
+# React + Vite + Tailwind single-page app (apps/web-vite), served by nginx.
+# nginx serves the static build, falls back to index.html for client routes and
+# proxies /api to the API container, so the browser only ever talks to one origin.
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY apps/web-vite/package.json apps/web-vite/package-lock.json ./
+RUN npm ci
+COPY apps/web-vite ./
+# Leave empty to use same-origin /api (proxied by nginx). Set to a full URL to call another host.
+ARG NEXT_PUBLIC_API_BASE_URL=""
+ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
+RUN npm run build
+
+FROM nginx:1.27-alpine
+COPY infra/docker/nginx.web.conf /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html
+ENV API_UPSTREAM=http://api:8000
+EXPOSE 8080

@@ -22,7 +22,7 @@ cd apps/api && alembic upgrade head
 ## Frontend
 
 ```bash
-cd apps/web && npm run typecheck && npm run lint
+cd apps/web-vite && npm run typecheck && npm run lint
 ```
 
 Playwright helper tests (`e2e/maintenance.spec.ts`) cover `maintenanceApi` badge helpers only — full E2E needs Auth0 + API.

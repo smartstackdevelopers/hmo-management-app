@@ -5,7 +5,7 @@ HMore is a single repository with one FastAPI backend for web, iOS and Android. 
 ## Tree
 
 ```text
-apps/web            Next.js 15 + TypeScript + Tailwind CSS
+apps/web-vite       React 19 + Vite + TypeScript + Tailwind CSS (replaced the earlier Next.js app)
 apps/mobile         Pointer to the current Expo app (see below)
 apps/api            Python FastAPI (production API)
 apps/ai-service     LangGraph foundation service

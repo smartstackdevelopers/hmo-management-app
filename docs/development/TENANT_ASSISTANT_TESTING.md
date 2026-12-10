@@ -26,7 +26,7 @@ python -m pytest tests/test_tenant_assistant.py -q
 ## Frontend helpers
 
 ```powershell
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/tenant-assistant.spec.ts
 ```
 

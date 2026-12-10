@@ -2,7 +2,7 @@
 
 Safe troubleshooting for web, API, AI, and mobile. **Requires authorised operator access** — use least privilege.
 
-## Web application (`apps/web`)
+## Web application (`apps/web-vite`)
 
 ### Health and availability
 

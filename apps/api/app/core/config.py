@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     reminder_dispatch_batch_size: int = Field(default=100, ge=1, le=1000)
 
     # Comma-separated browser origins allowed for CORS (never "*' in production).
-    cors_allowed_origins: str = Field(default="http://localhost:3000")
+    cors_allowed_origins: str = Field(default="http://localhost:5173,http://localhost:3000")
     # When true (recommended in production), reject clearly insecure absolute URLs in CORS list.
     enforce_https_origins: bool = Field(default=False)
 

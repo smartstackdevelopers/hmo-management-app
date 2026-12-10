@@ -13,7 +13,7 @@ Covers permissions, transitions, overdue helper, API 401, Celery task registrati
 ## Frontend
 
 ```text
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/complaints.spec.ts
 npm run typecheck
 npm run lint

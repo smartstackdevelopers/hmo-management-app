@@ -22,7 +22,7 @@ python -m pytest -q
 
 ## Frontend
 
-- Typecheck: `cd apps/web && npm run typecheck`
+- Typecheck: `cd apps/web-vite && npm run typecheck`
 - Navigation filter test (Playwright): `dashboard.spec.ts` includes `documents.read.meta`.
 
 ## Migrations

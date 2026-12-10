@@ -22,7 +22,7 @@ These tests use the in-memory private store and the local PDF text parser. The A
 ## Frontend
 
 ```bash
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/document-checks.spec.ts
 ```
 

@@ -25,7 +25,7 @@ python -m pytest tests/test_rbac_assignment.py tests/test_db_schema.py tests/tes
 Web (no Jest suite yet):
 
 ```text
-cd apps/web
+cd apps/web-vite
 npm run typecheck
 npm run lint
 ```

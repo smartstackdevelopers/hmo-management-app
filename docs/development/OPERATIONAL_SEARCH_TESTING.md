@@ -26,6 +26,6 @@ Real database coverage: open complaints, closed rows excluded, support-worker as
 ## Frontend helpers
 
 ```powershell
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/operational-search.spec.ts
 ```

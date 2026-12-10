@@ -42,9 +42,8 @@ services:
       context: ../..
       dockerfile: infra/docker/Dockerfile.web
     environment:
-      NEXT_PUBLIC_API_BASE_URL: https://api.example.hmore.uk
-      APP_BASE_URL: https://app.example.hmore.uk
+      API_UPSTREAM: http://api:8000
     ports:
-      - "3000:3000"
+      - "8080:8080"
     depends_on:
       - api

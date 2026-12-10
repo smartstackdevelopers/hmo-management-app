@@ -30,7 +30,7 @@ List in CLI: `python scripts/bootstrap_identity.py list-roles` (from `apps/api`)
 | App | File |
 | --- | --- |
 | API | `apps/api/.env` — `DATABASE_URL`, `AUTH0_*` |
-| Web | `apps/web/.env.local` — `AUTH0_*`, `APP_BASE_URL` |
+| Web | `apps/web-vite/.env.local` — `AUTH0_*`, `APP_BASE_URL` |
 | Mobile | `room-ready/.env` — `EXPO_PUBLIC_AUTH0_*`, `EXPO_PUBLIC_HMORE_API_URL` |
 
 Mobile API URL on a physical device must use the PC LAN IP, e.g. `http://192.168.1.10:8000/api/v1`.

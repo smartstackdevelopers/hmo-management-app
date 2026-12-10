@@ -1,11 +1,11 @@
-﻿# Start FastAPI with apps/api/.env (clears stale Auth0 placeholder overrides).
+# Start FastAPI with apps/api/.env (clears stale Auth0 placeholder overrides).
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Api = Join-Path $Root "apps\api"
 $EnvFile = Join-Path $Api ".env"
 
 if (-not (Test-Path $EnvFile)) {
-    Write-Host "Missing apps/api/.env — copy from .env.example and set DATABASE_URL + AUTH0_* (match apps/web/.env.local)." -ForegroundColor Red
+    Write-Host "Missing apps/api/.env — copy from .env.example and set DATABASE_URL + AUTH0_* (demo sign-in: HMORE_DEMO_AUTH=true and ENVIRONMENT=development)." -ForegroundColor Red
     exit 1
 }
 

@@ -1,18 +1,20 @@
-# Start Next.js with Auth0 from apps/web/.env.local (clears stale process overrides).
+# Start the React + Vite web app (apps/web-vite). Demo sign-in needs the API on port 8000
+# with HMORE_DEMO_AUTH=true and ENVIRONMENT=development (see docs/development/BOSS_MEETING_DEMO.md).
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Web = Join-Path $Root "apps\web"
-
-foreach ($name in @("AUTH0_DOMAIN", "AUTH0_ISSUER", "AUTH0_AUDIENCE", "AUTH0_CLIENT_ID", "AUTH0_CLIENT_SECRET", "AUTH0_SECRET")) {
-    if (Test-Path "Env:$name") {
-        Remove-Item "Env:$name" -ErrorAction SilentlyContinue
-    }
-}
+$Web = Join-Path $Root "apps\web-vite"
 
 Push-Location $Web
 try {
-    Write-Host "Starting HMore web on http://localhost:3000 (Auth0 from .env.local)" -ForegroundColor Cyan
-    npm run dev
+    if (-not (Test-Path "node_modules")) {
+        Write-Host "Installing web dependencies..." -ForegroundColor Cyan
+        npm.cmd ci
+    }
+    if (-not (Test-Path ".env") -and (Test-Path ".env.example")) {
+        Copy-Item ".env.example" ".env"
+    }
+    Write-Host "Starting HMore web on http://localhost:5173 (API proxied to http://127.0.0.1:8000)" -ForegroundColor Cyan
+    npm.cmd run dev
 } finally {
     Pop-Location
 }
