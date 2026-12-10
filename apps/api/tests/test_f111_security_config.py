@@ -111,7 +111,7 @@ def test_env_example_files_are_placeholders_only() -> None:
     examples = [
         root / ".env.example",
         root / "apps" / "api" / ".env.example",
-        root / "apps" / "web" / ".env.example",
+        root / "apps" / "web-vite" / ".env.example",
     ]
     # Build markers without embedding a contiguous PEM header (CI secrets hygiene).
     pem_marker = "-----BEGIN " + "PRIVATE KEY-----"
