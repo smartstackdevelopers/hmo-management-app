@@ -37,13 +37,16 @@ uvicorn app.main:app --reload --port 8001
 
 Health: http://127.0.0.1:8001/health
 
-Web:
+Web (React + Vite + Tailwind, `apps/web-vite`):
 
 ```text
+npm run web:install
 npm run web:dev
 ```
 
-http://127.0.0.1:3000 and http://127.0.0.1:3000/health
+http://localhost:5173 and http://localhost:5173/health. The dev server proxies `/api` to the API on port 8000 (override with `HMORE_API_PROXY`). For demo sign-in open http://localhost:5173/demo-login.
+
+The earlier Next.js app is kept in `apps/web` only as a legacy reference (`npm run web-next:dev`, port 3000).
 
 Mobile (existing Expo app):
 
@@ -64,13 +67,13 @@ npm run web:test:e2e
 npm run mobile:typecheck
 ```
 
-Playwright starts the Next.js app itself.
+Playwright starts the Vite app itself. `npm run web:smoke` opens every page as every demo role against a running API.
 
 ## Auth0 (F1.3)
 
 1. Create a **UK** (preferred) or **EU** Auth0 tenant.
 2. Follow `docs/development/IDENTITY_PROVIDER_SETUP.md`, `docs/development/MFA_CONFIGURATION.md`, and **`docs/development/FULL_AUTH_ONBOARDING.md`** (roles + bootstrap CLI).
-3. Copy env examples for `apps/api`, `apps/web`, and `room-ready`. Never commit secrets.
+3. Copy env examples for `apps/api`, `apps/web-vite`, and `room-ready`. Never commit secrets.
 4. Web login routes: `/auth/login`, `/auth/logout`, `/account`.
 5. Until a real tenant is used, treat MFA and live login as unverified.
 

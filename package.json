@@ -9,18 +9,16 @@
     "room-ready"
   ],
   "scripts": {
-    "web:dev": "npm run dev -w @hmore/web",
-    "web:build": "npm run build -w @hmore/web",
-    "web:lint": "npm run lint -w @hmore/web",
-    "web:typecheck": "npm run typecheck -w @hmore/web",
-    "web:test:e2e": "npm run test:e2e -w @hmore/web",
-    "mobile:typecheck": "npm run typecheck -w room-ready",
-    "web-vite:dev": "npm --prefix apps/web-vite run dev",
-    "web-vite:build": "npm --prefix apps/web-vite run build",
-    "web-vite:lint": "npm --prefix apps/web-vite run lint",
-    "web-vite:typecheck": "npm --prefix apps/web-vite run typecheck",
-    "web-vite:test:e2e": "npm --prefix apps/web-vite run test:e2e",
-    "web-vite:smoke": "node apps/web-vite/scripts/smoke.mjs"
+    "web:dev": "npm --prefix apps/web-vite run dev",
+    "web:build": "npm --prefix apps/web-vite run build",
+    "web:lint": "npm --prefix apps/web-vite run lint",
+    "web:typecheck": "npm --prefix apps/web-vite run typecheck",
+    "web:test:e2e": "npm --prefix apps/web-vite run test:e2e",
+    "web:smoke": "node apps/web-vite/scripts/smoke.mjs",
+    "web:install": "npm --prefix apps/web-vite ci",
+    "web-next:dev": "npm run dev -w @hmore/web",
+    "web-next:build": "npm run build -w @hmore/web",
+    "mobile:typecheck": "npm run typecheck -w room-ready"
   },
   "engines": {
     "node": ">=20"

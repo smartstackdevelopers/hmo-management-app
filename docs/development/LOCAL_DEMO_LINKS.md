@@ -4,10 +4,10 @@
 
 | What | URL |
 | --- | --- |
-| **Web login** | http://localhost:3000/auth/login |
-| **Dashboard** | http://localhost:3000/dashboard |
-| **Super Admin orgs** | http://localhost:3000/dashboard/super-admin/organisations |
-| **Platform admin** | http://localhost:3000/dashboard/platform-admin |
+| **Web login** | http://localhost:5173/login |
+| **Dashboard** | http://localhost:5173/dashboard |
+| **Super Admin orgs** | http://localhost:5173/dashboard/super-admin/organisations |
+| **Platform admin** | http://localhost:5173/dashboard/platform-admin |
 | **API docs** | http://127.0.0.1:8000/docs |
 | **API health** | http://127.0.0.1:8000/health |
 

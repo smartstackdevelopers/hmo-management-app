@@ -12,6 +12,11 @@ async function signInAs(page: Page, role: string) {
 }
 
 test.describe("browser app flows", () => {
+  test.beforeAll(async ({ request }) => {
+    const up = await request.get(`${API}/health`, { timeout: 3000 }).then((r) => r.ok()).catch(() => false);
+    test.skip(!up, `needs the API running at ${API} (demo auth enabled)`);
+  });
+
   test("demo sign-in lands each role on its own home", async ({ page }) => {
     await signInAs(page, "Landlord");
     await expect(page).toHaveURL(/\/dashboard\/landlord$/);
