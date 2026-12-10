@@ -1,20 +1,22 @@
 ﻿# HMore web (React + Vite + Tailwind)
 
-The same blue-white HMore web app as `apps/web`, running as a plain React single-page app instead of Next.js.
-`apps/web` is left untouched.
+The HMore web app: a plain React single-page app styled with Tailwind CSS. It replaces the earlier Next.js app
+(`apps/web`, now removed); the route layout still follows the Next.js file conventions, described below.
 
 ```powershell
 cd apps/web-vite
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # typecheck + production bundle in dist/
+npm run test:e2e   # Playwright (flow specs need the API running and create real records, use a throwaway DB)
+npm run smoke      # open every page as every demo role (needs API + seeded data)
 ```
 
 The FastAPI backend must be running on port 8000 (override with `HMORE_API_PROXY`). The dev and preview
 servers proxy `/api` to it, so there is no CORS setup. Local demo sign-in is at `/demo-login`
 (needs `NEXT_PUBLIC_DEMO_AUTH=1`, copy `.env.example` to `.env`, and `HMORE_DEMO_AUTH=true` on the API).
 
-## How it maps from Next.js
+## How the Next.js-style layout works here
 
 | Next.js | Here |
 |---|---|

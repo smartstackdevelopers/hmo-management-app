@@ -22,7 +22,7 @@ These tests use the local draft composer. The AI client is monkeypatched for the
 ## Frontend
 
 ```bash
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/support-plan-drafts.spec.ts
 ```
 

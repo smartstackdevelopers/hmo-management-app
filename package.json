@@ -4,7 +4,6 @@
   "version": "0.1.0",
   "description": "HMore housing and support platform monorepo",
   "workspaces": [
-    "apps/web",
     "packages/*",
     "room-ready"
   ],
@@ -16,8 +15,6 @@
     "web:test:e2e": "npm --prefix apps/web-vite run test:e2e",
     "web:smoke": "node apps/web-vite/scripts/smoke.mjs",
     "web:install": "npm --prefix apps/web-vite ci",
-    "web-next:dev": "npm run dev -w @hmore/web",
-    "web-next:build": "npm run build -w @hmore/web",
     "mobile:typecheck": "npm run typecheck -w room-ready"
   },
   "engines": {

@@ -34,4 +34,4 @@ Unique: `(user_id, organisation_id)` for org-scoped rows; one Super Admin member
 
 ## Web
 
-`apps/web/src/lib/organisation.ts` helps select active memberships and build headers. Backend validation is mandatory.
+`apps/web-vite/src/lib/organisation.ts` helps select active memberships and build headers. Backend validation is mandatory.

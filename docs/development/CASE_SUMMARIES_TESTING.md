@@ -15,7 +15,7 @@ pytest tests/test_case_summary.py -q
 Playwright covers view helpers, permission gating, responsive layout classes, and that the route responds without a server error when signed out:
 
 ```bash
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/case-summaries.spec.ts
 ```
 

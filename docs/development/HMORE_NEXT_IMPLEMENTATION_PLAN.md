@@ -50,7 +50,7 @@ Deliver a **working HMore system on one real stack** (Auth0 + PostgreSQL + FastA
            ┌───────────────┼───────────────┐
            ▼               ▼               ▼
     ┌────────────┐  ┌────────────┐  ┌────────────┐
-    │ apps/web   │  │ room-ready │  │  Staff     │
+    │ apps/web-vite   │  │ room-ready │  │  Staff     │
     │ :3000      │  │ (Expo)     │  │  browsers  │
     └─────┬──────┘  └─────┬──────┘  └────────────┘
           │               │
@@ -96,7 +96,7 @@ Membership is **never** self-assigned in production: use `bootstrap_identity.py`
 | --- | --- | --- |
 | W0.1 | Docker Desktop runs; `scripts/setup-local-windows.ps1` succeeds | `docker ps` shows postgres healthy |
 | W0.2 | `apps/api/.env` has `DATABASE_URL`, `AUTH0_*` | `GET /health` returns OK |
-| W0.3 | `apps/web/.env.local` has Auth0 + `APP_BASE_URL=http://localhost:3000` | Login redirects to Auth0 |
+| W0.3 | `apps/web-vite/.env.local` has Auth0 + `APP_BASE_URL=http://localhost:3000` | Login redirects to Auth0 |
 | W0.4 | `alembic upgrade head` | No migration errors |
 | W0.5 | Stop using `api/` :3001 for HMore tests | No dependency on SQLite demo |
 | W0.6 | Document PC LAN IP for phone (`ipconfig`) | Mobile `.env` updated |
@@ -388,7 +388,7 @@ The approved visual direction is the **Blue & White edition** of the design spec
 - Primary action is the only blue filled button on the screen.
 - Never show raw API text; use `lib/authErrors.ts`-style friendly copy.
 - Keep nav item `id`s and permission filters unchanged (tests depend on them; hiding a link is not security).
-- Checks before each commit: `npm run typecheck` and `npm run lint` in `apps/web`, `npx tsc --noEmit` in `room-ready`, plus a screenshot of each changed screen.
+- Checks before each commit: `npm run typecheck` and `npm run lint` in `apps/web-vite`, `npx tsc --noEmit` in `room-ready`, plus a screenshot of each changed screen.
 
 ---
 

@@ -15,7 +15,7 @@ HMore does not operate a second session store for API access tokens. Auth0 issue
 
 | Client | Behaviour |
 | --- | --- |
-| Web (`apps/web`) | `/auth/logout` via Auth0 Next.js SDK clears the app session cookie and Auth0 SSO session |
+| Web (`apps/web-vite`) | `/auth/logout` via Auth0 Next.js SDK clears the app session cookie and Auth0 SSO session |
 | Mobile (future / Expo) | Clear SecureStore tokens and call Auth0 logout |
 
 Logout does not invent a HMore-side token blacklist.

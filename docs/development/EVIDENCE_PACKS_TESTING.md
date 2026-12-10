@@ -28,7 +28,7 @@ Skipped postgres tests are reported as skipped when `DATABASE_URL` / test DB is 
 
 ## Frontend
 
-Playwright helper checks in `apps/web/e2e/evidence.spec.ts` cover status labelling, blocking status detection, and readiness warning copy.
+Playwright helper checks in `apps/web-vite/e2e/evidence.spec.ts` cover status labelling, blocking status detection, and readiness warning copy.
 
 Manual UI checks on `/dashboard/housing-applications/[id]`:
 

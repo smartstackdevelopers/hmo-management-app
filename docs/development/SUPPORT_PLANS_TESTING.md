@@ -20,5 +20,5 @@ pytest tests/test_rbac_registry.py tests/test_rbac_authorization.py -v
 
 ## Frontend / E2E
 
-- `apps/web`: `npm run lint`, `npm run typecheck`.
+- `apps/web-vite`: `npm run lint`, `npm run typecheck`.
 - Playwright: `npm run test:e2e` (includes `e2e/support-plans.spec.ts` navigation filter smoke).

@@ -56,7 +56,7 @@ AUTH0_REQUIRE_MFA_CLAIM=false
 
 `AUTH0_ISSUER` must include the trailing slash and match the access-token `iss` claim. If omitted, the API derives `https://{AUTH0_DOMAIN}/`.
 
-### Next.js (`apps/web/.env.local`)
+### Next.js (`apps/web-vite/.env.local`)
 
 ```text
 AUTH0_DOMAIN=your-tenant.uk.auth0.com

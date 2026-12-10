@@ -49,7 +49,7 @@ export default async function DemoLoginPage() {
           <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-navy-900">Demo login disabled</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Set <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">NEXT_PUBLIC_DEMO_AUTH=1</code> in{" "}
-            <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">apps/web/.env.local</code> and{" "}
+            <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">apps/web-vite/.env</code> and{" "}
             <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">HMORE_DEMO_AUTH=true</code> on the API
             (development only).
           </p>

@@ -46,8 +46,6 @@ npm run web:dev
 
 http://localhost:5173 and http://localhost:5173/health. The dev server proxies `/api` to the API on port 8000 (override with `HMORE_API_PROXY`). For demo sign-in open http://localhost:5173/demo-login.
 
-The earlier Next.js app is kept in `apps/web` only as a legacy reference (`npm run web-next:dev`, port 3000).
-
 Mobile (existing Expo app):
 
 ```text

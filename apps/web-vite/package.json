@@ -9,6 +9,7 @@
     "preview": "vite preview --port 5173",
     "lint": "eslint src e2e",
     "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -24,6 +24,6 @@ Covers draft generation without AI, human approve without distribution, tenant d
 ## Frontend helpers
 
 ```powershell
-cd apps/web
+cd apps/web-vite
 npx playwright test e2e/report-drafts.spec.ts
 ```
