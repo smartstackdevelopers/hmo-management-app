@@ -13,7 +13,7 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: process.env.CI ? `npm run build && npm run preview -- --port ${port}` : `npm run dev -- --port ${port}`,
+    command: process.env.CI ? `npm run build && npm run preview -- --host 127.0.0.1 --port ${port} --strictPort` : `npm run dev -- --port ${port}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
