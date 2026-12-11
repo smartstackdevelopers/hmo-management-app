@@ -173,7 +173,7 @@ export function DataTable({
   }
   const headers = Object.keys(first);
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card">
+    <div className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card">
       <table className="min-w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-slate-50 text-xs uppercase text-slate-500">

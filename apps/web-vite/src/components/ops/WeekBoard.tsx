@@ -173,7 +173,7 @@ export function WeekBoard({
 function WeekGrid({ days, events, today }: { days: Date[]; events: WeekEvent[]; today: string }) {
   const hours = Array.from({ length: HOUR_END - HOUR_START }, (_, index) => HOUR_START + index);
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card">
+    <div className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card">
       <div className="grid min-w-[760px] grid-cols-[4.5rem_repeat(7,minmax(0,1fr))]">
         <div className="border-b border-slate-100 bg-slate-50/80" />
         {days.map((day) => (

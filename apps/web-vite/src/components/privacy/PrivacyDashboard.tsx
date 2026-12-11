@@ -126,7 +126,7 @@ export function PrivacyDashboard({ accessToken, organisationId, role, canManage 
 
       <section>
         <h2 className="text-sm font-medium text-slate-900">DPIA register ({dpia.length})</h2>
-        <div className="mt-2 overflow-x-auto">
+        <div className="relative mt-2 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
             <caption className="sr-only">DPIA activity status</caption>
             <thead>
