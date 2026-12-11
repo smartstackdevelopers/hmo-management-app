@@ -208,7 +208,7 @@ export function AttentionItem({
 /** Table wrapper with spec styling. Children are <thead>/<tbody>; use Th / Td cells. */
 export function DataTable({ children, caption }: { children: ReactNode; caption?: string }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card">
+    <div className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-card">
       <table className="min-w-full divide-y divide-slate-100 text-left text-sm">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         {children}
