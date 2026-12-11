@@ -28,7 +28,9 @@ export async function cookies() {
     set(name: string, value: string, options: CookieOptions = {}): void {
       const parts = [`${name}=${encodeURIComponent(value)}`, `path=${options.path ?? "/"}`, `samesite=${options.sameSite ?? "lax"}`];
       if (options.maxAge !== undefined) parts.push(`max-age=${options.maxAge}`);
-      if (options.secure) parts.push("secure");
+      // A Secure cookie is silently dropped by browsers on plain http (except localhost), which would make
+      // every sign-in bounce back to /login. Only add it when the page is actually served over https.
+      if (options.secure && window.location.protocol === "https:") parts.push("secure");
       document.cookie = parts.join("; ");
     },
     delete(name: string): void {
