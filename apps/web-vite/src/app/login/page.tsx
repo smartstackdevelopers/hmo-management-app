@@ -9,6 +9,7 @@ import {
   authLinkClass,
   authPrimaryButtonClass,
 } from "@/components/auth/AuthShell";
+import { SubmitButton } from "@/components/auth/SubmitButton";
 import { friendlyAuthError } from "@/lib/authErrors";
 import { homePathForRole } from "@/lib/dashboardAccess";
 import { cookieOptions, NATIVE_ACCESS_COOKIE, NATIVE_REFRESH_COOKIE } from "@/lib/nativeAuth";
@@ -91,9 +92,9 @@ export default async function LoginPage({
           />
         </label>
         <div className="pt-1">
-          <button type="submit" className={authPrimaryButtonClass}>
+          <SubmitButton className={authPrimaryButtonClass} pendingLabel="Signing in…">
             Sign in
-          </button>
+          </SubmitButton>
         </div>
       </form>
       <p className="mt-5 text-center text-xs">

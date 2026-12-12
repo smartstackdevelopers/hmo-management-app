@@ -11,7 +11,7 @@ const RULES: { match: RegExp; message: string }[] = [
   { match: /pending|not\s+approved|awaiting/i, message: "Your account is still waiting for approval. We’ll let you know when it’s ready." },
   { match: /rejected|declined/i, message: "Your access request was not approved. Contact your housing provider for help." },
   { match: /suspended|disabled|inactive|locked/i, message: "This account is not active. Contact your housing provider." },
-  { match: /invalid\s+credentials|incorrect|wrong\s+password|unauthori[sz]ed|401/i, message: "That email and password don’t match. Try again or reset your password." },
+  { match: /invalid\s+(credentials|email|login)|email\s+or\s+password|incorrect|wrong\s+password|unauthori[sz]ed|401/i, message: "That email and password don’t match. Try again or reset your password." },
   { match: /already\s+(exists|registered)|duplicate/i, message: "An account with this email already exists. Try signing in instead." },
   { match: /passwords?\s+(do\s+not|don.t)\s+match/i, message: "The two passwords don’t match." },
   { match: /password/i, message: "Choose a password with at least 8 characters." },
