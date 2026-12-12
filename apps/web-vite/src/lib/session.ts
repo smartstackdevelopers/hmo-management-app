@@ -36,7 +36,22 @@ export type DashboardSession = {
   authorizationDetail: string | null;
 };
 
-async function loadAuthorization(
+// One sign-in triggers several server-side checks within a moment; share a single /rbac/me answer
+// between them (each extra call costs a full round trip to a distant server).
+const AUTHORIZATION_SHARE_MS = 1500;
+const authorizationShared = new Map<string, { at: number; result: ReturnType<typeof fetchAuthorization> }>();
+
+function loadAuthorization(token: string) {
+  const now = Date.now();
+  const hit = authorizationShared.get(token);
+  if (hit && now - hit.at < AUTHORIZATION_SHARE_MS) return hit.result;
+  authorizationShared.clear();
+  const result = fetchAuthorization(token);
+  authorizationShared.set(token, { at: now, result });
+  return result;
+}
+
+async function fetchAuthorization(
   token: string,
 ): Promise<{
   authorization: AuthorizationSnapshot | null;
