@@ -1,5 +1,7 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { useEffect } from "react";
 import { Link as RouterLink } from "react-router-dom";
+import { prefetchRoute, prefetchRouteWhenIdle } from "@/router/prefetch";
 
 type UrlObject = { pathname?: string; query?: Record<string, string | number | boolean | undefined>; hash?: string };
 
@@ -23,7 +25,11 @@ function toHref(href: string | UrlObject): string {
 
 export default function Link({ href, prefetch: _prefetch, scroll: _scroll, replace, children, ...rest }: LinkProps) {
   const to = toHref(href);
-  if (/^(https?:|mailto:|tel:|#)/.test(to) || to.startsWith("/auth/login")) {
+  const internal = !(/^(https?:|mailto:|tel:|#)/.test(to) || to.startsWith("/auth/login"));
+  useEffect(() => {
+    if (internal) prefetchRouteWhenIdle(to);
+  }, [internal, to]);
+  if (!internal) {
     return (
       <a href={to} {...rest}>
         {children}
@@ -31,7 +37,19 @@ export default function Link({ href, prefetch: _prefetch, scroll: _scroll, repla
     );
   }
   return (
-    <RouterLink to={to} replace={replace} {...rest}>
+    <RouterLink
+      to={to}
+      replace={replace}
+      {...rest}
+      onMouseEnter={(event) => {
+        prefetchRoute(to);
+        rest.onMouseEnter?.(event);
+      }}
+      onTouchStart={(event) => {
+        prefetchRoute(to);
+        rest.onTouchStart?.(event);
+      }}
+    >
       {children}
     </RouterLink>
   );
