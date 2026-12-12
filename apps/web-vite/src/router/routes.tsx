@@ -2,6 +2,7 @@ import { Suspense, use, type ComponentType, type ReactNode } from "react";
 import { Outlet, ScrollRestoration, useLocation, useParams, useSearchParams, type RouteObject } from "react-router-dom";
 import LogoutPage from "@/auth/LogoutPage";
 import { RouteBoundary } from "./RouteBoundary";
+import { registerRoutePrefetcher } from "./prefetch";
 
 /**
  * File-system routing over src/app (same folder layout the Next app used):
@@ -98,6 +99,31 @@ function buildRoutes(): RouteObject[] {
 }
 
 export const appRoutes = buildRoutes();
+
+// Pages (and the layouts above them) that a path needs, for prefetching their code ahead of a click.
+type PrefetchEntry = { pattern: RegExp; loaders: Loader[] };
+function buildPrefetchIndex(): PrefetchEntry[] {
+  const dirOf = (file: string) => file.replace("../app/", "").split("/").slice(0, -1);
+  const layouts = Object.entries(layoutLoaders)
+    .filter(([file]) => file !== "../app/layout.tsx")
+    .map(([file, loader]) => ({ dir: dirOf(file), loader }));
+  return Object.entries(pageLoaders).map(([file, loader]) => {
+    const dir = dirOf(file);
+    const source = dir
+      .map(toPath)
+      .filter((part): part is string => Boolean(part))
+      .map((part) => (part === "*" ? ".+" : part.startsWith(":") ? "[^/]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+      .join("/");
+    const ancestors = layouts.filter((l) => l.dir.length <= dir.length && l.dir.every((seg, i) => seg === dir[i])).map((l) => l.loader);
+    return { pattern: new RegExp(`^/${source}/?$`), loaders: [...ancestors, loader] };
+  });
+}
+
+const prefetchIndex = buildPrefetchIndex();
+registerRoutePrefetcher((pathname) => {
+  const hit = prefetchIndex.find((entry) => entry.pattern.test(pathname));
+  hit?.loaders.forEach((loader) => void load(loader).catch(() => undefined));
+});
 
 function Fallback(): ReactNode {
   return (

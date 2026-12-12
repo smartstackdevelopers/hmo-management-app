@@ -36,9 +36,10 @@ export type DashboardSession = {
   authorizationDetail: string | null;
 };
 
-// One sign-in triggers several server-side checks within a moment; share a single /rbac/me answer
-// between them (each extra call costs a full round trip to a distant server).
-const AUTHORIZATION_SHARE_MS = 1500;
+// Every page navigation re-checks the session; share one /rbac/me answer for a short while instead
+// of paying a full round trip to a distant server on each click. Sign-in/out change the token,
+// which is the cache key, so a new session never sees an old answer.
+const AUTHORIZATION_SHARE_MS = 30_000;
 const authorizationShared = new Map<string, { at: number; result: ReturnType<typeof fetchAuthorization> }>();
 
 function loadAuthorization(token: string) {
@@ -48,6 +49,10 @@ function loadAuthorization(token: string) {
   authorizationShared.clear();
   const result = fetchAuthorization(token);
   authorizationShared.set(token, { at: now, result });
+  // Only successful answers are kept; a failure is retried on the next navigation.
+  void result.then((r) => {
+    if (r.authorizationError !== "none" && authorizationShared.get(token)?.result === result) authorizationShared.delete(token);
+  });
   return result;
 }
 
